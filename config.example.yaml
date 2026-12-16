@@ -1,0 +1,24 @@
+# ctx-youtube-to-md の設定（人が編集するファイル）。config.yaml にコピーして使う（config.yaml はコミットしない）。
+# パスの ~ はホームに展開される。相対パスは context_root からの相対。
+
+# Context 格納フォルダ = OKF v0.3 バンドルのルート。
+context_root: ~/.claude/docs
+bundle_title: 自分の Context 格納フォルダ
+bundle_description: 会話ログ・変換済み資料・メール・動画の文字起こしを OKF 形式で蓄積し、全 AI ツールが参照する個人コンテキスト。
+
+youtube:
+  # 気になる動画を入れる再生リスト（「限定公開」か「公開」にするとログインなしで読める。「非公開」と「後で見る」は読めない）
+  playlists: []
+  #  - url: https://www.youtube.com/playlist?list=PLxxxxxxxx
+  #    name: あとで読ませる動画              # md の「取り込み元」に出る名前（省略時は再生リストの題名）
+  out_subdir: md/youtube                 # md/youtube/YYYY-MM/<公開日>_<タイトル>_<動画ID>.md
+  languages: [ja, en]                    # 字幕を探す順（手動字幕 → 自動生成字幕）。どちらも無ければ元の言語
+  max_videos_per_run: 20
+  request_interval_sec: 3                # 短時間に取りすぎると YouTube に一時的に止められるので間を空ける
+  max_attempts: 2                        # 失敗した動画はこの回数まで再挑戦
+  whisper_fallback: true                 # 字幕の無い動画は音声を一時的に落として Whisper（音声は残さない）
+  whisper_max_minutes: 90                # これより長い字幕なし動画は文字起こししない
+  whisper_model: small
+  whisper_language: auto                 # 動画の言語が分からないときの言語（auto = Whisper の自動判定）
+  paragraph_seconds: 60                  # 字幕の細切れを約この秒数ごとの段落にまとめる
+  description_max_chars: 1500            # 概要欄を載せる上限
